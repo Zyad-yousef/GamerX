@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="header">
+      <nav class="navbar">
+        <h1 class="title">Gamer <span class="spinner">X</span></h1>
+        <ul class="nav-links">
+          <li data-section="section--1"><a href="#">Features</a></li>
+          <li data-section="section--2"><a href="#">Games</a></li>
+          <li data-section="section--3"><a href="#">Contact</a></li>
+          <li class="open--cart"><a>🛒Cart</a></li>
+           <li>
+            <!-- <label for="dashboard">𝄜 Dashboard </label> -->
+            <!-- <select id="dashboard" name="dashboard">
+              <option value="admin">Admin Dashboard</option>
+              <option value="analytics">Analytics Dashboard</option>
+              <option value="user">User Dashboard</option>
+              <option value="reports">Reports</option>
+            </select> -->
+          </li>
+        </ul>
+        <div class="buttons">
+          <button class="nav__button" id="log--in">Log In</button
+          ><button class="nav__button" id="sign--up">Sign Up</button>
+        </div>
+      </nav>
+      <div class="header--section">
+        <h2 class="slogan">One Store. Every <span>Game.</span></h2>
+        <img class="header--logo" src="GamerX logeo.png" alt="" />
+      </div>
+    </div>
+
+    <section class="sections feature" id="section--1">
+      <h2 class="section--title">Features</h2>
+      <div class="features--container">
+        <ul>
+          <li class="feature--li">🕹️ Detailed Game Info</li>
+          <li class="feature--li">💰 Real-Time Price Tracking</li>
+          <li class="feature--li">⭐ User Ratings</li>
+          <li class="feature--li">🔍 Advanced Game Search</li>
+
+          <li class="feature--li">🛒 Wishlist & Price Alerts</li>
+        </ul>
+        <video src="oii.mp4" autoplay loop muted playsinline class="vid"></video>
+
+      </div>
+    </section>
+    <section class="sections games" id="section--2">
+      <h2 class="section--title">Games</h2>
+      <div class="game--cards">
+        <div class="game--card animated">
+          <img src="GamePhotos/Sports/fifa-logo.webp" alt="" class="game--photo" />
+          <div class="card--contant">
+            <h3>FIFA 25</h3>
+            <h6 class="publisher">EA Sports</h6>
+            <p class="description">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
+              tempora temporibus veritatis, numqua
+            </p>
+            <h6 class="price">💰33$</h6>
+          </div>
+
+        </div>
+        <div class="game--card animated">
+          <img src="GamePhotos/Sports/PES-2019.webp" alt="" class="game--photo" />
+          <div class="card--contant">
+            <h3>PES 2019</h3>
+            <h6 class="publisher">Konami</h6>
+            <p class="description">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
+              tempora temporibus veritatis, numqua
+            </p>
+            <h6 class="price">💰23$</h6>
+          </div>
+
+        </div>
+        <div class="game--card animated">
+          <img src="GamePhotos/Sports/NBA-2K24.jpg" alt="" class="game--photo" />
+          <div class="card--contant">
+            <h3>NBA 2K24</h3>
+            <h6 class="publisher">2K Sports</h6>
+            <p class="description">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
+              tempora temporibus veritatis, numqua
+            </p>
+            <h6 class="price">💰30$</h6>
+          </div>
+          
+  
+        </div>
+        <div class="game--card animated">
+          <img src="GamePhotos/Racing/2.jpg" alt="" class="game--photo" />
+          <div class="card--contant">
+            <h3>Gran Turismo 7</h3>
+            <h6 class="publisher">Sony Interactive Entertainment</h6>
+            <p class="description">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae
+              tempora temporibus veritatis, numqua
+            </p>
+            <h6 class="price">💰33$</h6>
+          </div>
+        </div>
+      </div>
+      <a href="GamerX-strore/store.html" target="_blank"><button class="view--more">View More</button></a>
+    </section>
+    <section class="sections contact" id="section--3">
+      <h2 class="section--title">Contact Us</h2>
+
+      <p>For any inquiries, please reach out to us at:</p>
+      <div class="photos">
+        <a href="https://github.com/Zyad-yousef" target="_blank"
+          ><img src="Icons/github_logo_icon_145252.png" alt="" class="logo"
+        /></a>
+        <a
+          href="https://www.linkedin.com/in/zyad-yousef-5180572a8?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+          target="_blank"
+          ><img
+            src="Icons/linkedin_black_logo_icon_147114.png"
+            alt=""
+            class="logo"
+        /></a>
+        <a
+          href="https://www.facebook.com/profile.php?id=100088838784381&mibextid=ZbWKwL"
+          target="_blank"
+          ><img src="Icons/social_facebook_fb_35.png" alt="" class="logo"
+        /></a>
+      </div>
+    </section>
+    <footer class="footer">
+      <h3>Be a Gamer with Gamer<span>X</span></h3>
+
+      <div>
+        <ul class="footer--ul">
+          <li>Terms</li>
+          <li>||</li>
+          <li>Privacy</li>
+          <li>||</li>
+          <li>Security</li>
+          <li>||</li>
+          <li>API</li>
+        </ul>
+      </div>
+      <div class="copy">&copyright :<a href="https://github.com/Zyad-yousef" target="_blank"> Zyad-Yousef-200234</a></div>
+    </footer>
+    <div class="overlay " id="overlay" "></div>
+
+    <div class="cart " id="cart">
+      <div class="cart--header">
+        <h3>Cart 🛒</h3>
+        <button class="close--modal" >&times;</button>
+      </div>
+      <div class="cart--items" id="cart-items">
+        <div class="empty-cart">
+          <h4>Your cart is empty</h4>
+          <p>Add some games to get started!</p>
+        </div>
+      </div>
+      <div class="cart--total">
+        <div class="total-row">
+          <h4>Total: <span class="total--price" id="total-price">$0</span></h4>
+        </div>
+        <button
+          class="checkout"
+          id="checkout-btn"
+          onclick="checkout()"
+          disabled
+        >
+          Checkout
+        </button>
+      </div>
+    </div>
+    <div class="login--siggnup hidden">
+      <input type="checkbox" arial-hidden="true" id="chk" />
+      <div class="signup">
+				<form>
+					<label for="chk" aria-hidden="true">Sign up</label>
+					<input type="text" name="txt" placeholder="User name" required="">
+					<input type="email" name="email" placeholder="Email" required="">
+          <input type="number" name="broj" placeholder="BrojTelefona" required="">
+					<input type="password" name="pswd" placeholder="Password" required="">
+					<button>Sign up</button>
+				</form>
+			</div>
+      <div class="login">
+				<form>
+					<label for="chk" aria-hidden="true">Login</label>
+					<input type="email" name="email" placeholder="Email" required="">
+					<input type="password" name="pswd" placeholder="Password" required="">
+					<button>Login</button>
+				</form>
+			</div>
+    </div>
+ 
+    <!-- <script src="script.js"></script> -->
+    <script src="script.js"></script>
+
+    <!-- <script src="https://unpkg.com/three@0.157.0/build/three.min.js"></script> -->
+  </body>
+</html>
+<!-- deep space robot by Tom De Wispelaere [CC-BY] via Poly Pizza -->

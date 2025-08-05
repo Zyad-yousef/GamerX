@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="store.css" />
+    <title>GamerX Store</title>
+  </head>
+  <body>
+    <nav>
+      <h1>Gamer<span>X</span> Store</h1>
+      <div class="nav--buttons">
+        <button>Action</button><button>Sports</button><button>Adventure</button
+        ><button>RPG</button><button>Racing</button><button>Strategy</button
+        ><button>Horror</button>
+      </div>
+    </nav>
+    <div class="main">
+      <div class="cart--div">
+        <button class="cart--button">🛒Cart</button>
+      </div>
+      <div class="games">
+        <h1 class="section--title">Games</h1>
+        <div class="pagination--controls">
+          <button class="leftPagination"><</button>
+          <div class="game--cards--wrapper">
+            <div class="game--cards"></div>
+          </div>
+          <button class="rightPagination">></button>
+        </div>
+      </div>
+      <div class="cart" id="cart">
+        <div class="cart--header">
+          <h3>Cart 🛒</h3>
+          <button class="close--modal">&times;</button>
+        </div>
+        <div class="cart--items" id="cart-items">
+          <div class="empty-cart">
+            <h4>Your cart is empty</h4>
+            <p>Add some games to get started!</p>
+          </div>
+        </div>
+        <div class="cart--total">
+          <div class="total-row">
+            <h4>
+              Total: <span class="total--price" id="total-price">$0</span>
+            </h4>
+          </div>
+          <button
+            class="checkout"
+            id="checkout-btn"
+            onclick="checkout()"
+            disabled
+          >
+            Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay"></div>
+
+    <script src="store.js" type="module"></script>
+  </body>
+</html>

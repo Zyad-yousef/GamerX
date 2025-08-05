@@ -1,0 +1,606 @@
+* {
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+  font-size: 1.3rem;
+}
+body {
+  font-family: sans-serif;
+}
+.nav--buttons {
+  display: flex;
+  column-gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.nav--buttons button {
+  all: unset;
+  padding: 10px;
+}
+nav {
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  row-gap: 10px;
+  background-color: #240046;
+  color: white;
+}
+nav h1 {
+  margin: auto;
+  margin-top: 10px;
+}
+.main {
+  display: grid;
+}
+.cart--button {
+  align-self: flex-end;
+}
+.cart--div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  background-color: #3c096c;
+}
+.nav--buttons button,
+.cart--button {
+  border: none;
+  color: rgb(218, 215, 215);
+  font-size: 1.1rem;
+  font-weight: bolder;
+  position: relative;
+  border-radius: 10px;
+  background-color: #090816;
+  padding: 9px;
+  width: fit-content;
+  transition: 0.3s ease all;
+  z-index: 1;
+  border: 2px solid rgb(201, 8, 175);
+}
+.nav--buttons button::before,
+.cart--button::before {
+  transition: 0.5s all ease;
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  bottom: 0px;
+  right: 50%;
+  opacity: 0;
+  content: "";
+  z-index: -1;
+  background-color: rgb(201, 8, 175);
+}
+/* .nav--buttons:active {
+  transform: scale(0.9);
+} */
+span {
+  color: rgb(197, 10, 10);
+}
+.nav--buttons button:hover::before,
+.cart--button:hover::before {
+  opacity: 1;
+  transition: 0.5s all ease;
+
+  left: 0px;
+  right: 0px;
+}
+.cart {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  /* transform: translate(-50%, -50%) scale(0); */
+  width: 450px;
+  max-width: 90vw;
+  height: 600px;
+  max-height: 90vh;
+  background-color: #141213;
+  color: white;
+  padding: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  /* transition: all 0.3s ease; */
+  transform: translate(-50%, -50%) scale(0);
+  transition: all 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cart.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.cart--header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #333;
+}
+
+.cart--header h3 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.close--modal {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+}
+
+.close--modal:hover {
+  color: #ccc;
+}
+
+.cart--items {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.cart--item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #333;
+}
+
+.cart--item:last-child {
+  border-bottom: none;
+}
+
+.item--photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  background-color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.item--content {
+  flex: 1;
+}
+
+.item--content h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.item--publisher {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.price {
+  color: #4caf50;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.quantity-btn {
+  background-color: #333;
+  border: none;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.quantity-btn:hover {
+  background-color: #555;
+}
+
+.quantity {
+  color: white;
+  font-weight: bold;
+}
+
+.remove {
+  background: none;
+  border: none;
+  color: #ff4444;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.remove:hover {
+  background-color: rgba(255, 68, 68, 0.1);
+}
+
+.cart--total {
+  padding: 20px;
+  border-top: 1px solid #333;
+  background-color: #0f0e0f;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.total--price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #4caf50;
+}
+
+.checkout {
+  width: 100%;
+  background-color: #6d0808;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.checkout:hover {
+  background-color: #8b0a0a;
+}
+
+.checkout:disabled {
+  background-color: #444;
+  cursor: not-allowed;
+}
+
+.empty-cart {
+  text-align: center;
+  color: #aaa;
+  padding: 40px 20px;
+}
+
+.empty-cart h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.hidden {
+  display: none;
+  opacity: 0;
+}
+.overlay {
+  display: none;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  opacity: 0.7;
+  position: fixed;
+  z-index: 9999;
+}
+
+.overlay.active {
+  display: block;
+}
+nav {
+  z-index: 10;
+  position: relative;
+}
+/* Pagination container wrapper */
+.game--cards--wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Main container for game cards - now flex for pagination */
+.game--cards {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  transition: transform 0.3s ease-in-out;
+  /* This transform will be controlled by JavaScript for pagination */
+}
+
+/* Individual game card */
+.game--card {
+  position: relative;
+  border-radius: 12px;
+  padding: 4px;
+  width: 300px; /* Fixed width for pagination */
+  min-width: 300px; /* Prevents shrinking */
+  height: 420px; /* Fixed height for consistent sizing */
+  overflow: hidden;
+  z-index: 0;
+  background: #111;
+  transition: 0.5s ease-in-out;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* Prevents cards from shrinking in flex container */
+}
+
+.game--card::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  left: 73px;
+  bottom: -50px;
+  background-image: linear-gradient(
+    180deg,
+    rgb(0, 183, 255),
+    rgb(255, 48, 255)
+  );
+  height: 130%;
+  animation: rotBGimg 5s linear infinite;
+  transition: all 0.2s linear;
+}
+
+.animated::after {
+  content: "";
+  position: absolute;
+  background: #07182e;
+  inset: 5px;
+  border-radius: 15px;
+}
+
+/* Make sure the content sits above everything */
+.game--card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes rotBGimg {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fixed image height for consistency */
+.game--photo {
+  width: 100%;
+  height: 200px; /* Fixed height */
+  object-fit: cover; /* Maintains aspect ratio while filling space */
+  border-top-left-radius: 17px;
+  border-top-right-radius: 17px;
+  flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+/* Card content with flexible layout */
+.card--contant {
+  padding: 16px;
+  flex: 1; /* Takes up remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card--contant h3 {
+  font-size: 20px; /* Slightly smaller for better fit */
+  font-style: italic;
+  font-weight: bold;
+  color: rgb(223, 206, 206);
+  line-height: 1.2;
+  height: 2.4em; /* Fixed height for 2 lines max */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.card--contant .publisher {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #999;
+}
+
+.card--contant p {
+  line-height: 1.3;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+  flex: 1; /* Takes up available space */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4; /* Limits to 4 lines */
+  -webkit-box-orient: vertical;
+}
+
+.price {
+  font-size: 1.1rem;
+  margin-bottom: 10px; /* Space for the button */
+  margin-top: auto; /* Pushes price to bottom */
+}
+
+/* Button styling */
+.add {
+  background-color: rgb(201, 8, 175);
+  transform: translate(-50%, 0%);
+  width: fit-content;
+  padding: 8px 16px;
+  border-radius: 1rem;
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transition: 0.3s ease-out;
+  z-index: 3;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Show button on hover */
+.game--card:hover .add {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Games section with pagination controls */
+.games {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+  min-height: 90vh;
+  background-color: #3c096c;
+  overflow: hidden;
+}
+
+.games h1 {
+  margin: 20px auto;
+  font-size: 2.5rem;
+  color: white;
+  text-align: center;
+}
+
+/* Pagination controls container */
+.pagination--controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* Pagination buttons */
+.leftPagination,
+.rightPagination {
+  width: 50px;
+  height: 50px;
+  padding: 10px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: 0.3s ease;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+
+.leftPagination {
+  left: 10px;
+}
+
+.rightPagination {
+  right: 10px;
+}
+
+.leftPagination:hover,
+.rightPagination:hover {
+  background-color: rgb(221, 28, 195);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.leftPagination:disabled,
+.rightPagination:disabled {
+  background-color: #666;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.leftPagination:disabled:hover,
+.rightPagination:disabled:hover {
+  transform: translateY(-50%) scale(1);
+  background-color: #666;
+}
+
+/* Responsive breakpoints for pagination */
+@media (max-width: 1200px) {
+  .game--card {
+    width: 280px;
+    min-width: 280px;
+    height: 420px;
+  }
+
+  .game--cards {
+    gap: 15px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .game--card {
+    width: 250px;
+    min-width: 250px;
+    height: 420px;
+  }
+
+  .game--cards {
+    gap: 15px;
+    padding: 10px;
+  }
+
+  .games h1 {
+    font-size: 2rem;
+  }
+
+  .card--contant h3 {
+    font-size: 18px;
+  }
+
+  .leftPagination,
+  .rightPagination {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game--card {
+    width: 220px;
+    min-width: 220px;
+    height: 420px;
+  }
+
+  .games h1 {
+    font-size: 1.8rem;
+  }
+
+  .card--contant {
+    padding: 12px;
+  }
+
+  .leftPagination,
+  .rightPagination {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+}
+h6.rating {
+  left: 163px;
+  position: relative;
+  top: -47px;
+  color: #4caf50;
+}
+.cart--header {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px;
+}
